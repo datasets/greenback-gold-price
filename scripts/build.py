@@ -36,11 +36,11 @@ for d, h, l in rows:
     months.setdefault(d.strftime("%Y-%m"), []).append((h, l))
 with open(os.path.join(ROOT, "data", "greenback-monthly.csv"), "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
-    w.writerow(["month", "high", "low", "average", "trading_days"])
+    w.writerow(["month", "date", "high", "low", "average", "trading_days"])
     for m, v in months.items():
         # exact decimal mean of daily midpoints, rounded half-up to 2 places
         avg = sum((Decimal(repr(h)) + Decimal(repr(l))) / 2 for h, l in v) / len(v)
         avg = avg.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-        w.writerow([m, f"{max(h for h, _ in v):g}", f"{min(l for _, l in v):g}", avg, len(v)])
+        w.writerow([m, m + "-01", f"{max(h for h, _ in v):g}", f"{min(l for _, l in v):g}", avg, len(v)])
 
 print(len(rows), "days,", len(months), "months,", rows[0][0], "to", rows[-1][0])

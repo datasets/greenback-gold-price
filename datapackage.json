@@ -60,6 +60,11 @@
             "description": "Month."
           },
           {
+            "name": "date",
+            "type": "date",
+            "description": "First day of the month (the same month as a date, for charting)."
+          },
+          {
             "name": "high",
             "type": "number",
             "description": "Highest daily high in the month, gold cents needed to buy one greenback dollar (100 = par)."
@@ -126,7 +131,8 @@
         "height": 380,
         "marginLeft": 56,
         "x": {
-          "label": null
+          "label": null,
+          "type": "utc"
         },
         "y": {
           "grid": true,
@@ -151,7 +157,7 @@
           },
           {
             "type": "line",
-            "x": "month",
+            "x": "date",
             "y": "average",
             "stroke": "#111827"
           },
@@ -159,12 +165,12 @@
             "type": "text",
             "staticData": [
               {
-                "month": "1864-07",
                 "v": 39,
-                "label": "July 1864: 35 cents at the low"
+                "label": "July 1864: 35 cents at the low",
+                "date": "1864-07-01"
               }
             ],
-            "x": "month",
+            "x": "date",
             "y": "v",
             "text": "label",
             "dx": 8,
@@ -176,12 +182,12 @@
             "type": "text",
             "staticData": [
               {
-                "month": "1878-12",
                 "v": 100,
-                "label": "Back to par, December 1878"
+                "label": "Back to par, December 1878",
+                "date": "1878-12-01"
               }
             ],
-            "x": "month",
+            "x": "date",
             "y": "v",
             "text": "label",
             "dx": 0,
