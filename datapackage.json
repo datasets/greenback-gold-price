@@ -1,0 +1,196 @@
+{
+  "name": "greenback-gold-price",
+  "title": "Greenback Dollar Price in Gold, Daily, 1862 to 1878",
+  "description": "What a Union greenback dollar was worth in gold on every day with a quotation from January 1862 to December 1878. It fell to 35 cents in July 1864, as Confederate troops reached the edge of Washington, and did not get back to a full dollar until December 1878, just before the US returned to gold. Daily high and low and monthly summaries, from Wesley Mitchell's tables as keyed for EH.net.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "greenback dollar gold price",
+    "greenbacks Civil War",
+    "Civil War inflation",
+    "gold premium 1862-1878",
+    "Union currency value",
+    "Black Friday 1869 gold",
+    "resumption of specie payments 1879",
+    "Wesley Mitchell History of the Greenbacks",
+    "paper money gold standard US",
+    "EH.net greenback series"
+  ],
+  "licenses": [
+    {
+      "name": "other-pd",
+      "title": "Public domain: historical prices published by Wesley C. Mitchell in 1903 and 1908 (US public domain); the coders describe their contribution as only coding Mitchell's tables. EH.net's site terms restrict republication and database compilation from its site; whether they reach these public-domain facts is unresolved.",
+      "path": "https://eh.net/database/greenback-series/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mitchell, Wesley C. (1908), Gold, Prices, and Wages under the Greenback Standard, appendix Table 1 (Internet Archive)",
+      "path": "https://archive.org/details/goldpricesandwa00mitcgoog"
+    },
+    {
+      "title": "Mitchell, Wesley C. (1903), A History of the Greenbacks (Internet Archive)",
+      "path": "https://archive.org/details/cu31924013815414"
+    },
+    {
+      "title": "EH.net, Greenback Series (Willard, Guinnane and Rosen), greenback.txt",
+      "path": "https://eh.net/wp-content/uploads/2013/11/greenback.txt"
+    },
+    {
+      "title": "EH.net, Greenback Series description",
+      "path": "https://eh.net/database/greenback-series/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "path": "data/greenback-monthly.csv",
+      "name": "greenback-monthly",
+      "title": "Greenback price in gold, monthly summary",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "high",
+            "type": "number",
+            "description": "Highest daily high in the month, gold cents needed to buy one greenback dollar (100 = par)."
+          },
+          {
+            "name": "low",
+            "type": "number",
+            "description": "Lowest daily low in the month, gold cents needed to buy one greenback dollar (100 = par)."
+          },
+          {
+            "name": "average",
+            "type": "number",
+            "description": "Average of the daily midpoints ((high + low) / 2), rounded half up to 2 decimals."
+          },
+          {
+            "name": "trading_days",
+            "type": "integer",
+            "description": "Days with a quotation in the month."
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      }
+    },
+    {
+      "path": "data/greenback-daily.csv",
+      "name": "greenback-daily",
+      "title": "Greenback price in gold, daily high and low",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date with a quotation in the source (Monday to Saturday)."
+          },
+          {
+            "name": "high",
+            "type": "number",
+            "description": "High price of the day, gold cents needed to buy one greenback dollar (100 = par)."
+          },
+          {
+            "name": "low",
+            "type": "number",
+            "description": "Low price of the day, gold cents needed to buy one greenback dollar (100 = par)."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "greenback-in-gold",
+      "title": "The greenback fell to 35 cents in gold in 1864 and took until 1878 to get back to a dollar",
+      "description": "Monthly average price of a greenback dollar in gold cents, 1862 to 1878 (100 = par). Lowest day: 35 cents on 11 July 1864; first full day at par: 18 December 1878.",
+      "resourceName": "greenback-monthly",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            105
+          ],
+          "label": "Gold cents per greenback dollar"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 100
+              }
+            ],
+            "y": "v",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4,4",
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "month",
+            "y": "average",
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "month": "1864-07",
+                "v": 39,
+                "label": "July 1864: 35 cents at the low"
+              }
+            ],
+            "x": "month",
+            "y": "v",
+            "text": "label",
+            "dx": 8,
+            "dy": 10,
+            "textAnchor": "start",
+            "fontSize": 11
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "month": "1878-12",
+                "v": 100,
+                "label": "Back to par, December 1878"
+              }
+            ],
+            "x": "month",
+            "y": "v",
+            "text": "label",
+            "dx": 0,
+            "dy": -10,
+            "textAnchor": "end",
+            "fontSize": 11
+          }
+        ]
+      }
+    }
+  ]
+}
